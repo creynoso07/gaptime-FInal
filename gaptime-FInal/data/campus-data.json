@@ -1,0 +1,234 @@
+{
+  "buildings": [
+    {
+      "id": "eng",
+      "name": "Engineering Hall",
+      "code": "ENG 204"
+    },
+    {
+      "id": "sci",
+      "name": "Science Center",
+      "code": "SCI 110"
+    },
+    {
+      "id": "art",
+      "name": "Arts & Design",
+      "code": "ART 302"
+    },
+    {
+      "id": "lib",
+      "name": "Main Library",
+      "code": "LIB 105"
+    }
+  ],
+  "lockers": [
+    {
+      "id": "locker-1",
+      "name": "LRC Smart Locker A",
+      "location": "LRC Main Entrance, Ground Floor",
+      "walkToLockerMin": 2,
+      "pickupMin": 1,
+      "walkToClassMin": {
+        "eng": 3,
+        "sci": 4,
+        "art": 5,
+        "lib": 2
+      },
+      "mapPos": {
+        "x": 46,
+        "y": 28
+      },
+      "items": [
+        {
+          "id": "bk-1",
+          "name": "Bacon & Egg Brioche",
+          "category": "Breakfast",
+          "price": 5.75,
+          "calories": "390 kcal",
+          "dietary": "Hot Breakfast",
+          "lockerSlot": "A-02",
+          "stock": 4,
+          "description": "Fluffy scrambled egg, crispy bacon, and cheddar on a toasted brioche bun."
+        },
+        {
+          "id": "combo-tims",
+          "name": "Tim Hortons Breakfast Combo",
+          "category": "Combo",
+          "price": 7.99,
+          "calories": "520 kcal",
+          "dietary": "Tim Hortons",
+          "lockerSlot": "A-09",
+          "stock": 5,
+          "description": "Sausage & Egg Farmer's Wrap paired with a medium Double-Double coffee and hashbrown."
+        },
+        {
+          "id": "lunch-1",
+          "name": "Chicken Pesto Wrap",
+          "category": "Lunch",
+          "price": 7.50,
+          "calories": "480 kcal",
+          "dietary": "High Protein",
+          "lockerSlot": "A-12",
+          "stock": 3,
+          "description": "Grilled chicken, basil pesto, spinach, and mozzarella in a warm tortilla. Ready for instant grab-and-go."
+        },
+        {
+          "id": "snack-1",
+          "name": "Berry Yogurt Parfait",
+          "category": "Snack",
+          "price": 4.25,
+          "calories": "260 kcal",
+          "dietary": "Vegetarian",
+          "lockerSlot": "A-04",
+          "stock": 5,
+          "description": "Greek yogurt layered with fresh strawberries, blueberries, and crunchy honey granola."
+        }
+      ]
+    },
+    {
+      "id": "locker-2",
+      "name": "Barrett Centre Post",
+      "location": "Barrett Centre Lobby, East Wing",
+      "walkToLockerMin": 3,
+      "pickupMin": 1,
+      "walkToClassMin": {
+        "eng": 1,
+        "sci": 5,
+        "art": 7,
+        "lib": 4
+      },
+      "mapPos": {
+        "x": 82,
+        "y": 30
+      },
+      "items": [
+        {
+          "id": "combo-sbux",
+          "name": "Starbucks Morning Combo",
+          "category": "Combo",
+          "price": 9.25,
+          "calories": "460 kcal",
+          "dietary": "Starbucks",
+          "lockerSlot": "E-03",
+          "stock": 4,
+          "description": "Spinach, Feta & Egg White Wrap with a Grande Iced Caramel Macchiato."
+        },
+        {
+          "id": "dinner-1",
+          "name": "Teriyaki Tofu Bowl",
+          "category": "Dinner",
+          "price": 8.50,
+          "calories": "540 kcal",
+          "dietary": "Vegan",
+          "lockerSlot": "E-07",
+          "stock": 2,
+          "description": "Steamed jasmine rice, glazed tofu, edamame, and sesame broccoli in a sealed warm container."
+        },
+        {
+          "id": "drink-1",
+          "name": "Iced Matcha Latte",
+          "category": "Drink",
+          "price": 4.50,
+          "calories": "140 kcal",
+          "dietary": "Dairy-Free",
+          "lockerSlot": "E-19",
+          "stock": 4,
+          "description": "Ceremonial grade matcha whisked with oat milk over ice. Chilled in smart locker."
+        }
+      ]
+    },
+    {
+      "id": "locker-3",
+      "name": "Building K Atrium Locker",
+      "location": "Building K, Ground Floor",
+      "walkToLockerMin": 4,
+      "pickupMin": 1,
+      "walkToClassMin": {
+        "eng": 5,
+        "sci": 1,
+        "art": 6,
+        "lib": 4
+      },
+      "mapPos": {
+        "x": 52,
+        "y": 60
+      },
+      "items": [
+        {
+          "id": "combo-subway",
+          "name": "Subway 6-Inch Meal Combo",
+          "category": "Combo",
+          "price": 8.99,
+          "calories": "610 kcal",
+          "dietary": "Subway",
+          "lockerSlot": "K-05",
+          "stock": 3,
+          "description": "6-inch Oven-Roasted Turkey sub with lettuce, tomato, and cheddar, plus baked chips and a bottled drink."
+        },
+        {
+          "id": "lunch-2",
+          "name": "Turkey Avocado Bagel",
+          "category": "Lunch",
+          "price": 6.75,
+          "calories": "430 kcal",
+          "dietary": "Fresh",
+          "lockerSlot": "K-03",
+          "stock": 2,
+          "description": "Smoked turkey breast, smashed avocado, and tomato on a toasted everything bagel."
+        },
+        {
+          "id": "bk-2",
+          "name": "Overnight Oats Cup",
+          "category": "Breakfast",
+          "price": 4.75,
+          "calories": "310 kcal",
+          "dietary": "Vegan",
+          "lockerSlot": "K-14",
+          "stock": 5,
+          "description": "Rolled oats soaked in almond milk with chia seeds, banana, and maple syrup."
+        }
+      ]
+    },
+    {
+      "id": "locker-4",
+      "name": "Building L Courtyard Post",
+      "location": "Building L, South Entrance",
+      "walkToLockerMin": 5,
+      "pickupMin": 2,
+      "walkToClassMin": {
+        "eng": 7,
+        "sci": 6,
+        "art": 1,
+        "lib": 5
+      },
+      "mapPos": {
+        "x": 50,
+        "y": 80
+      },
+      "items": [
+        {
+          "id": "dinner-2",
+          "name": "Herb Chicken Pasta",
+          "category": "Dinner",
+          "price": 9.50,
+          "calories": "620 kcal",
+          "dietary": "Hot Dinner",
+          "lockerSlot": "L-08",
+          "stock": 3,
+          "description": "Penne pasta tossed in creamy tomato basil sauce with grilled herb chicken and parmesan."
+        },
+        {
+          "id": "snack-2",
+          "name": "Protein Trail Mix Cup",
+          "category": "Snack",
+          "price": 3.50,
+          "calories": "290 kcal",
+          "dietary": "Gluten-Free",
+          "lockerSlot": "L-11",
+          "stock": 6,
+          "description": "Roasted almonds, cashews, dark chocolate chips, and dried cranberries."
+        }
+      ]
+    }
+  ]
+}

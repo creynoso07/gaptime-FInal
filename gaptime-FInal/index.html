@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAPTIME — Campus Break Food Pickup</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="phone-frame">
+    <!-- Top Status Bar -->
+    <header class="app-header">
+      <button id="btn-back" class="icon-btn hidden" aria-label="Go back">←</button>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">GAPTIME</span>
+      </div>
+      <div id="header-timer" class="header-pill hidden">15m break</div>
+    </header>
+
+    <main class="app-content">
+      <!-- SCREEN 1: Home / Break Setup -->
+      <section id="screen-home" class="screen active">
+        <div class="hero-card">
+          <div class="hero-icon">⏱️</div>
+          <h1>Short break?<br />Eat on time.</h1>
+          <p>Find guaranteed food from nearby campus smart lockers that fits your exact break.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How long is your break?</label>
+          <div class="filter-row" id="break-options">
+            <button type="button" class="filter-pill" data-minutes="10">10 min</button>
+            <button type="button" class="filter-pill active" data-minutes="15">15 min</button>
+            <button type="button" class="filter-pill" data-minutes="20">20 min</button>
+            <button type="button" class="filter-pill" data-minutes="30">30 min</button>
+            <button type="button" class="filter-pill" data-minutes="45">45 min</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="next-class-select">Where is your next class?</label>
+          <select id="next-class-select" class="select-input">
+            <option value="eng">Engineering Hall (ENG 204)</option>
+            <option value="sci">Science Center (SCI 110)</option>
+            <option value="art">Arts &amp; Design (ART 302)</option>
+            <option value="lib">Main Library (LIB 105)</option>
+          </select>
+        </div>
+
+        <div class="info-banner">
+          <span class="info-badge">2 min buffer</span>
+          <span>We automatically include a 2-minute buffer so you never walk in late.</span>
+        </div>
+
+        <button id="btn-find-food" class="primary-btn">Find Food That Fits →</button>
+      </section>
+
+      <!-- SCREEN 2: Map / Nearby Options -->
+      <section id="screen-map" class="screen">
+        <div class="screen-title-row">
+          <h2>Nearby Options</h2>
+          <span id="fit-count" class="count-badge">0 fit</span>
+        </div>
+
+        <!-- Campus Map Placeholder -->
+        <div class="campus-map" id="campus-map">
+          <div class="map-grid"></div>
+          <div class="map-you" title="Your Location">
+            <span class="you-dot"></span>
+            <span class="map-label">You</span>
+          </div>
+          <!-- Locker pins populated by JS -->
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-row" id="category-filters">
+          <button class="filter-pill active" data-cat="All">All</button>
+          <button class="filter-pill" data-cat="Breakfast">Breakfast</button>
+          <button class="filter-pill" data-cat="Lunch">Lunch</button>
+          <button class="filter-pill" data-cat="Dinner">Dinner</button>
+          <button class="filter-pill" data-cat="Combo">Combo</button>
+          <button class="filter-pill" data-cat="Snack">Snack</button>
+          <button class="filter-pill" data-cat="Drink">Drink</button>
+          <button class="filter-pill" data-cat="Dessert">Dessert</button>
+        </div>
+
+        <!-- Available Items List -->
+        <div id="options-list" class="options-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Item Details -->
+      <section id="screen-details" class="screen">
+        <div class="item-placeholder-img">
+          <span id="detail-emoji" class="placeholder-emoji">🥪</span>
+          <span id="detail-category" class="category-tag">Meal</span>
+        </div>
+
+        <div class="detail-header">
+          <div>
+            <h2 id="detail-name">Item Name</h2>
+            <p id="detail-meta" class="muted-text">480 kcal · High Protein</p>
+          </div>
+          <div id="detail-price" class="price-tag">$7.50</div>
+        </div>
+
+        <p id="detail-desc" class="detail-desc"></p>
+
+        <div class="time-breakdown-card">
+          <h3>Time Estimate</h3>
+          <div class="time-row">
+            <span>Walk to locker</span>
+            <span id="tb-walk-locker">2 min</span>
+          </div>
+          <div class="time-row">
+            <span>Smart locker pickup</span>
+            <span id="tb-pickup">1 min</span>
+          </div>
+          <div class="time-row">
+            <span>Walk to next class</span>
+            <span id="tb-walk-class">3 min</span>
+          </div>
+          <div class="time-row">
+            <span>Safety buffer</span>
+            <span>2 min</span>
+          </div>
+          <div class="time-row total">
+            <span>Total time needed</span>
+            <span id="tb-total">8 min</span>
+          </div>
+        </div>
+
+        <div class="locker-info-row">
+          <span>📍</span>
+          <div>
+            <strong id="detail-locker-name">Quad Smart Locker A</strong>
+            <p id="detail-locker-loc" class="muted-text">Central Quad</p>
+          </div>
+        </div>
+
+        <button id="btn-reserve" class="primary-btn">Reserve Meal</button>
+      </section>
+
+      <!-- SCREEN 4: Reservation Confirmation -->
+      <section id="screen-confirm" class="screen">
+        <div class="confirm-card">
+          <div class="check-circle">✓</div>
+          <h2>Reservation Confirmed!</h2>
+          <p class="muted-text">Your meal is locked and held exclusively for you.</p>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Item</span>
+              <strong id="conf-item-name">Chicken Pesto Wrap</strong>
+            </div>
+            <div class="summary-row">
+              <span>Pickup Location</span>
+              <strong id="conf-locker-name">Quad Smart Locker A</strong>
+            </div>
+            <div class="summary-row">
+              <span>Locker Slot</span>
+              <strong id="conf-slot" class="accent-text">A-12</strong>
+            </div>
+            <div class="summary-row">
+              <span>Hold Expires In</span>
+              <strong class="teal-text">10:00</strong>
+            </div>
+          </div>
+
+          <button id="btn-to-qr" class="primary-btn">Open Pickup QR Code</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: QR Pickup Screen -->
+      <section id="screen-qr" class="screen">
+        <div class="qr-card">
+          <span class="slot-badge" id="qr-slot-badge">Locker A-12</span>
+          <h2>Scan at Locker</h2>
+          <p class="muted-text">Hold your phone up to the smart locker scanner.</p>
+
+          <!-- Clean CSS/SVG Placeholder QR Code -->
+          <div class="qr-box" aria-label="Pickup QR Code">
+            <div class="qr-grid">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span class="w"></span><span class="w"></span><span class="w"></span><span></span>
+              <span></span><span class="w"></span><span></span><span class="w"></span><span></span>
+              <span></span><span class="w"></span><span class="w"></span><span class="w"></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="countdown-pill">
+            Code valid for <strong id="qr-countdown">09:58</strong>
+          </div>
+
+          <button id="btn-picked-up" class="primary-btn">Mark as Picked Up →</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Route to Class -->
+      <section id="screen-route" class="screen">
+        <div class="route-header">
+          <span class="success-pill">Food Collected!</span>
+          <h2>Route to <span id="route-dest-name">Engineering Hall</span></h2>
+          <p class="muted-text" id="route-eta">Estimated walk: 3 min · Plenty of time</p>
+        </div>
+
+        <div class="route-map-placeholder">
+          <div class="route-point start">
+            <span class="dot"></span>
+            <span id="route-start-label">Locker</span>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-point end">
+            <span class="dot"></span>
+            <span id="route-end-label">Class</span>
+          </div>
+        </div>
+
+        <div class="arrived-card">
+          <p>Follow the highlighted path across the quad to arrive before class starts.</p>
+          <button id="btn-finish" class="primary-btn">Arrived on Time! ✓</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
